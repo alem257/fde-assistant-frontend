@@ -1,0 +1,220 @@
+.shell {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 1.25rem 1rem 2rem;
+}
+
+.head h1 {
+  margin: 0 0 0.35rem;
+  font-size: 1.35rem;
+  font-weight: 650;
+}
+
+.sub {
+  margin: 0 0 1rem;
+  color: #64748b;
+  font-size: 0.92rem;
+}
+
+.banner.err {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #991b1b;
+  padding: 0.65rem 0.75rem;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  font-size: 0.88rem;
+}
+
+.chat {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 0.85rem;
+  min-height: 280px;
+  max-height: 55vh;
+  overflow-y: auto;
+  margin-bottom: 0.75rem;
+}
+
+.hint {
+  color: #94a3b8;
+  font-size: 0.9rem;
+  margin: 0.5rem 0;
+}
+
+.bubble {
+  margin-bottom: 0.65rem;
+  padding: 0.55rem 0.7rem;
+  border-radius: 10px;
+  max-width: 95%;
+}
+
+.bubble.user {
+  margin-left: auto;
+  background: #e0f2fe;
+  border: 1px solid #bae6fd;
+}
+
+.bubble.assistant {
+  margin-right: auto;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+}
+
+.bubble.thinking .text {
+  color: #64748b;
+  font-style: italic;
+}
+
+.who {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #64748b;
+  margin-bottom: 0.2rem;
+}
+
+.text {
+  white-space: pre-wrap;
+  font-size: 0.92rem;
+  color: #0f172a;
+}
+
+/* Contenido Markdown renderizado (asistente) */
+.md-body {
+  white-space: normal;
+}
+
+.md-body :first-child {
+  margin-top: 0;
+}
+
+.md-body :last-child {
+  margin-bottom: 0;
+}
+
+.md-body h1,
+.md-body h2,
+.md-body h3 {
+  margin: 0.65rem 0 0.35rem;
+  font-weight: 650;
+  line-height: 1.25;
+  color: #0f172a;
+}
+
+.md-body h1 {
+  font-size: 1.1rem;
+}
+
+.md-body h2 {
+  font-size: 1.02rem;
+}
+
+.md-body h3 {
+  font-size: 0.95rem;
+}
+
+.md-body p {
+  margin: 0.4rem 0;
+}
+
+.md-body ul,
+.md-body ol {
+  margin: 0.35rem 0 0.35rem 1.1rem;
+  padding: 0;
+}
+
+.md-body li {
+  margin: 0.2rem 0;
+}
+
+.md-body strong {
+  font-weight: 650;
+}
+
+.md-body code {
+  font-size: 0.82em;
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+  background: #e2e8f0;
+}
+
+.md-body pre {
+  margin: 0.5rem 0;
+  padding: 0.55rem 0.65rem;
+  overflow-x: auto;
+  border-radius: 8px;
+  background: #1e293b;
+  color: #e2e8f0;
+  font-size: 0.82rem;
+}
+
+.md-body pre code {
+  background: transparent;
+  padding: 0;
+  color: inherit;
+}
+
+.md-body a {
+  color: #0284c7;
+  word-break: break-word;
+}
+
+.composer {
+  display: flex;
+  gap: 0.5rem;
+  align-items: flex-end;
+}
+
+.composer textarea {
+  flex: 1;
+  resize: vertical;
+  min-height: 3rem;
+  padding: 0.5rem 0.65rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font: inherit;
+}
+
+.composer button {
+  background: #0ea5e9;
+  color: #fff;
+  border: none;
+  padding: 0.55rem 1rem;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.composer button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.tip {
+  margin: 0.4rem 0 0;
+  font-size: 0.78rem;
+  color: #94a3b8;
+}
+
+kbd {
+  font-size: 0.72rem;
+  padding: 0.08rem 0.25rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  background: #f1f5f9;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

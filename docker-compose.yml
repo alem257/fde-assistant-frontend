@@ -1,0 +1,13 @@
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        # URL que el navegador usará para llamar al API (backend publicado en el host :8000).
+        API_BASE_URL: http://localhost:8000
+    image: fde-builder-rag-web:latest
+    container_name: fde-rag-web
+    ports:
+      - "8080:80"
+    restart: unless-stopped

@@ -1,0 +1,49 @@
+<div class="shell">
+  <header class="head">
+    <h1>Asistente FDE Builder (E2E)</h1>
+    <p class="sub">
+      Preguntas sobre el rol basadas en tus PDFs. Backend: LangChain + OpenAI + FAISS.
+    </p>
+  </header>
+
+  @if (error) {
+    <div class="banner err">{{ error }}</div>
+  }
+
+  <div class="chat" role="log" aria-live="polite">
+    @if (messages.length === 0) {
+      <p class="hint">Escribe una pregunta sobre el rol FDE Builder o los documentos que cargaste.</p>
+    }
+    @for (m of messages; track $index) {
+      <div class="bubble" [class.user]="m.role === 'user'" [class.assistant]="m.role === 'assistant'">
+        <span class="who">{{ m.role === 'user' ? 'Tú' : 'Asistente' }}</span>
+        @if (m.role === 'assistant') {
+          <div class="text md-body" [innerHTML]="assistantHtml(m.text)"></div>
+        } @else {
+          <div class="text">{{ m.text }}</div>
+        }
+      </div>
+    }
+    @if (loading) {
+      <div class="bubble assistant thinking">
+        <span class="who">Asistente</span>
+        <div class="text">Pensando…</div>
+      </div>
+    }
+  </div>
+
+  <div class="composer">
+    <label class="sr-only" for="q">Pregunta</label>
+    <textarea
+      id="q"
+      rows="2"
+      [(ngModel)]="question"
+      placeholder="Ej.: ¿Qué responsabilidades tiene el FDE Builder en pruebas E2E?"
+      [disabled]="loading"
+      (keydown.control.enter)="send()"
+      (keydown.meta.enter)="send()"
+    ></textarea>
+    <button type="button" (click)="send()" [disabled]="loading || !question.trim()">Enviar</button>
+  </div>
+  <p class="tip">Atajo: <kbd>Ctrl</kbd>+<kbd>Enter</kbd> para enviar.</p>
+</div>
